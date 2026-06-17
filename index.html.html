@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ÉLAN">
+<title>ÉLAN</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --acento:#C084FC;
+  --acento-deep:#7C3AED;
+  --acento-soft:#F3EFFE;
+  --rosa:#F472B6;
+  --rosa-soft:#FDF2F8;
+  --dorado:#F59E0B;
+  --negro:#0A0A0F;
+  --gris-oscuro:#1C1C2E;
+  --gris-medio:#6B7280;
+  --gris-claro:#F8F7FC;
+  --blanco:#FFFFFF;
+  --borde:#E9E7F0;
+  --sombra:0 2px 20px rgba(124,58,237,0.07);
+  --radio:16px;
+  --radio-lg:24px;
+  --radio-xl:32px;
+}
+.font-display{font-family:'Playfair Display',serif}
+body{font-family:'DM Sans',sans-serif;background:var(--gris-claro);color:var(--negro);min-height:100vh;max-width:430px;margin:0 auto;overflow-x:hidden}
+
+/* ====== PANTALLAS ====== */
+.screen{display:none;min-height:100vh;flex-direction:column}
+.screen.active{display:flex}
+
+/* ====== SCROLL CONTENT ====== */
+.scroll-content{flex:1;overflow-y:auto;padding-bottom:100px}
+
+/* ====== BOTONES GLOBALES ====== */
+.btn-primary{width:100%;padding:16px;border:none;border-radius:14px;background:var(--acento-deep);color:white;font-family:'DM Sans',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:transform .15s,opacity .15s;letter-spacing:.2px}
+.btn-primary:active{transform:scale(.97);opacity:.9}
+.btn-secondary{width:100%;padding:14px;border:1.5px solid var(--borde);border-radius:14px;background:white;color:var(--negro);font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:all .15s}
+.btn-ghost{background:none;border:none;font-family:'DM Sans',sans-serif;cursor:pointer;color:var(--gris-medio);font-size:14px;font-weight:500}
+
+/* ====== LOGIN ====== */
+#login{background:var(--negro);justify-content:center;align-items:center;padding:40px 28px;gap:0}
+.login-logo{margin-bottom:32px;text-align:center}
+.elan-wordmark{font-family:'Playfair Display',serif;font-size:52px;font-weight:900;color:white;letter-spacing:8px;line-height:1}
+.elan-tagline{font-size:12px;font-weight:500;color:var(--acento);letter-spacing:4px;text-transform:uppercase;margin-top:6px}
+#login h1{font-size:24px;font-weight:700;color:white;margin-bottom:8px;text-align:center}
+#login p{font-size:15px;color:rgba(255,255,255,.5);text-align:center;margin-bottom:40px;line-height:1.5}
+.input-group{width:100%;margin-bottom:16px}
+.input-group label{font-size:12px;font-weight:600;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:8px}
+.input-group input{width:100%;padding:14px 16px;border:1.5px solid rgba(255,255,255,.12);border-radius:12px;font-family:'DM Sans',sans-serif;font-size:16px;font-weight:500;outline:none;transition:border-color .2s;background:rgba(255,255,255,.06);color:white}
+.input-group input::placeholder{color:rgba(255,255,255,.25)}
+.input-group input:focus{border-color:var(--acento);background:rgba(192,132,252,.08)}
+.login-divider{width:100%;text-align:center;color:rgba(255,255,255,.2);font-size:13px;margin:20px 0}
+.btn-trainer{width:100%;padding:14px;border:1.5px solid rgba(192,132,252,.4);border-radius:14px;background:rgba(192,132,252,.1);color:var(--acento);font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;cursor:pointer;margin-top:4px}
+
+/* ====== ONBOARDING ====== */
+#onboarding{background:white}
+.ob-header{padding:56px 24px 24px;background:var(--negro);border-radius:0 0 var(--radio-xl) var(--radio-xl)}
+.ob-header .step-label{font-size:12px;font-weight:600;color:var(--acento);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px}
+.ob-header h2{font-size:26px;font-weight:900;color:white;line-height:1.2;margin-bottom:6px}
+.ob-header p{font-size:14px;color:rgba(255,255,255,.5);line-height:1.5}
+.progress-bar{height:3px;background:rgba(255,255,255,.12);border-radius:2px;margin-top:20px;overflow:hidden}
+.progress-fill{height:100%;background:var(--acento);border-radius:2px;transition:width .4s ease}
+.ob-body{padding:24px}
+.ob-step{display:none;flex-direction:column;gap:12px}
+.ob-step.active{display:flex}
+.option-card{padding:16px 20px;border:1.5px solid var(--borde);border-radius:14px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:14px;background:white}
+.option-card:active{transform:scale(.98)}
+.option-card.selected{border-color:var(--acento-deep);background:var(--acento-soft)}
+.option-card .oc-icon{font-size:22px;width:36px;text-align:center;flex-shrink:0}
+.option-card .oc-text{flex:1}
+.option-card .oc-title{font-size:15px;font-weight:700;color:var(--negro)}
+.option-card .oc-sub{font-size:13px;color:var(--gris-medio);margin-top:2px}
+.option-card .oc-check{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--borde);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;font-size:12px}
+.option-card.selected .oc-check{background:var(--acento-deep);border-color:var(--acento-deep);color:white}
+.multi-card.selected{border-color:var(--rosa);background:var(--rosa-soft)}
+.multi-card.selected .oc-check{background:var(--rosa);border-color:var(--rosa);color:white}
+.ob-input{width:100%;padding:14px 16px;border:1.5px solid var(--borde);border-radius:12px;font-family:'DM Sans',sans-serif;font-size:16px;font-weight:500;outline:none;transition:border-color .2s;background:var(--gris-claro);color:var(--negro)}
+.ob-input:focus{border-color:var(--acento-deep);background:white}
+.ob-nav{display:flex;gap:12px;padding:20px 24px 40px}
+.days-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.day-btn{padding:12px 6px;border:1.5px solid var(--borde);border-radius:12px;background:white;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;cursor:pointer;text-align:center;transition:all .2s;color:var(--negro)}
+.day-btn.selected{border-color:var(--acento-deep);background:var(--acento-deep);color:white}
+.equip-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.equip-card{padding:14px;border:1.5px solid var(--borde);border-radius:12px;background:white;cursor:pointer;text-align:center;transition:all .2s}
+.equip-card.selected{border-color:var(--rosa);background:var(--rosa-soft)}
+.equip-card .eq-icon{font-size:24px;margin-bottom:6px}
+.equip-card .eq-name{font-size:13px;font-weight:600;color:var(--negro)}
+.lesion-input{width:100%;padding:14px 16px;border:1.5px solid var(--borde);border-radius:12px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;outline:none;resize:none;height:100px;transition:border-color .2s;background:var(--gris-claro)}
+.lesion-input:focus{border-color:var(--acento-deep);background:white}
+.sleep-row{display:flex;gap:10px}
+.sleep-btn{flex:1;padding:14px;border:1.5px solid var(--borde);border-radius:12px;background:white;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer;text-align:center;transition:all .2s;color:var(--negro)}
+.sleep-btn.selected{border-color:var(--acento-deep);background:var(--acento-deep);color:white}
+.ob-welcome{text-align:center;padding:20px 0}
+.ob-welcome .big-emoji{font-size:64px;margin-bottom:16px}
+.ob-welcome h3{font-size:22px;font-weight:900;color:var(--negro);margin-bottom:8px}
+.ob-welcome p{font-size:15px;color:var(--gris-medio);line-height:1.6}
+
+/* ====== HOME ====== */
+#home{background:var(--gris-claro)}
+.home-header{background:var(--negro);padding:56px 24px 24px;border-radius:0 0 var(--radio-xl) var(--radio-xl);box-shadow:var(--sombra)}
+.home-header .greeting{font-size:14px;color:rgba(255,255,255,.5);font-weight:500;margin-bottom:4px}
+.home-header h2{font-size:26px;font-weight:900;color:white;margin-bottom:4px}
+.home-header .fecha{font-size:13px;color:rgba(255,255,255,.4)}
+.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:18px}
+.stat-mini{background:rgba(255,255,255,.07);border-radius:12px;padding:12px;text-align:center}
+.stat-mini .sm-val{font-size:18px;font-weight:900;color:white}
+.stat-mini .sm-label{font-size:11px;color:rgba(255,255,255,.4);font-weight:600;margin-top:2px}
+.home-content{padding:20px 16px;display:flex;flex-direction:column;gap:14px}
+
+/* ====== TARJETA MENSAJE ====== */
+.msg-card{background:var(--negro);border-radius:var(--radio-lg);padding:20px;color:white;position:relative;overflow:hidden}
+.msg-card::before{content:'ÉLAN';position:absolute;right:-8px;top:-10px;font-family:'Playfair Display',serif;font-size:64px;font-weight:900;color:rgba(192,132,252,.08);pointer-events:none}
+.msg-card .mc-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--acento);margin-bottom:8px}
+.msg-card .mc-text{font-size:16px;font-weight:500;line-height:1.6;color:rgba(255,255,255,.9)}
+.msg-card .mc-firma{font-size:13px;color:rgba(255,255,255,.4);margin-top:10px;font-weight:500}
+
+/* ====== ENTRENAMIENTO HOY ====== */
+.workout-today{background:white;border-radius:var(--radio-lg);overflow:hidden;box-shadow:var(--sombra)}
+.wt-header{padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+.wt-header .wt-tag{background:var(--acento-soft);color:var(--acento-deep);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;padding:4px 10px;border-radius:20px}
+.wt-header h3{font-size:17px;font-weight:800;color:var(--negro)}
+.wt-tipo{font-size:12px;color:var(--gris-medio);font-weight:500;padding:0 20px 14px}
+.ejercicio-item{padding:14px 20px;border-top:1px solid var(--borde);display:flex;align-items:center;gap:14px;cursor:pointer;transition:background .15s}
+.ejercicio-item:active{background:var(--gris-claro)}
+.ei-check{width:28px;height:28px;border-radius:8px;border:2px solid var(--borde);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;font-size:14px}
+.ejercicio-item.done .ei-check{background:var(--acento-deep);border-color:var(--acento-deep);color:white}
+.ejercicio-item.done .ei-nombre{text-decoration:line-through;color:var(--gris-medio)}
+.ei-info{flex:1}
+.ei-nombre{font-size:15px;font-weight:600;color:var(--negro);margin-bottom:2px}
+.ei-detalle{font-size:13px;color:var(--gris-medio)}
+.ei-badge{background:var(--gris-claro);border-radius:8px;padding:4px 10px;font-size:12px;font-weight:700;color:var(--gris-oscuro);flex-shrink:0}
+.wt-progress{padding:14px 20px 18px}
+.wt-prog-label{font-size:12px;font-weight:600;color:var(--gris-medio);margin-bottom:8px;display:flex;justify-content:space-between}
+.prog-bar-bg{height:8px;background:var(--borde);border-radius:4px;overflow:hidden}
+.prog-bar-fill{height:100%;background:linear-gradient(90deg,var(--acento-deep),var(--acento));border-radius:4px;transition:width .4s ease}
+
+/* ====== SEMANA ====== */
+.semana-card{background:white;border-radius:var(--radio-lg);box-shadow:var(--sombra);overflow:hidden}
+.semana-card .sc-header{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.semana-card .sc-header h3{font-size:17px;font-weight:800}
+.sc-toggle{font-size:20px;color:var(--gris-medio);transition:transform .3s}
+.sc-toggle.open{transform:rotate(180deg)}
+.semana-dias{display:none}
+.semana-dias.open{display:block}
+.dia-row{padding:14px 20px;border-top:1px solid var(--borde);display:flex;align-items:flex-start;gap:14px}
+.dia-row .dr-dia{width:40px;flex-shrink:0}
+.dr-dia-label{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--gris-medio);letter-spacing:.5px}
+.dr-dia-num{font-size:20px;font-weight:900;color:var(--negro)}
+.dia-row.hoy .dr-dia-label{color:var(--acento-deep)}
+.dia-row.hoy .dr-dia-num{color:var(--acento-deep)}
+.dr-content{flex:1}
+.dr-tipo{font-size:12px;font-weight:700;color:var(--acento-deep);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
+.dr-ejercicios{font-size:14px;color:var(--gris-medio);line-height:1.6}
+.dr-descanso{font-size:14px;color:var(--gris-medio);font-style:italic}
+
+/* ====== MENÚ ====== */
+.menu-card{background:white;border-radius:var(--radio-lg);box-shadow:var(--sombra);overflow:hidden}
+.menu-card .mc2-header{padding:18px 20px;background:var(--acento-soft);display:flex;align-items:center;gap:10px}
+.mc2-header h3{font-size:17px;font-weight:800;color:var(--negro)}
+.comida-row{padding:14px 20px;border-top:1px solid var(--borde);display:flex;gap:12px;align-items:flex-start}
+.cr-tiempo{width:80px;flex-shrink:0}
+.cr-tiempo .ct-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--rosa);margin-bottom:2px}
+.cr-desc{flex:1;font-size:14px;color:var(--negro);font-weight:500;line-height:1.5}
+
+/* ====== AGUA ====== */
+.agua-card{background:white;border-radius:var(--radio-lg);box-shadow:var(--sombra);padding:20px}
+.ac-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.ac-header h3{font-size:17px;font-weight:800}
+.ac-meta{font-size:13px;font-weight:700;color:#3B82F6;background:#EFF6FF;padding:4px 10px;border-radius:20px}
+.vasos-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.vaso-btn{width:36px;height:36px;border-radius:10px;border:2px solid var(--borde);background:white;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.vaso-btn.full{background:#DBEAFE;border-color:#3B82F6}
+.agua-prog-bg{height:8px;background:var(--borde);border-radius:4px;overflow:hidden;margin-bottom:8px}
+.agua-prog-fill{height:100%;background:linear-gradient(90deg,#3B82F6,#60A5FA);border-radius:4px;transition:width .4s}
+.agua-info-row{display:flex;justify-content:space-between;align-items:center}
+.agua-count{font-size:14px;font-weight:700;color:#3B82F6}
+.btn-reset{font-size:12px;color:var(--gris-medio);background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500}
+
+/* ====== RETOS ====== */
+.retos-card{background:white;border-radius:var(--radio-lg);box-shadow:var(--sombra);overflow:hidden}
+.retos-card .rc-header{padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+.rc-header h3{font-size:17px;font-weight:800}
+.rc-pts{background:linear-gradient(135deg,var(--acento-deep),var(--rosa));color:white;font-size:13px;font-weight:800;padding:4px 12px;border-radius:20px}
+.reto-row{padding:14px 20px;border-top:1px solid var(--borde);display:flex;align-items:center;gap:14px;cursor:pointer;transition:background .15s}
+.reto-row:active{background:var(--gris-claro)}
+.rr-check{width:28px;height:28px;border-radius:50%;border:2px solid var(--borde);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .2s}
+.reto-row.done .rr-check{background:var(--acento-deep);border-color:var(--acento-deep);color:white}
+.reto-row.done .rr-nombre{text-decoration:line-through;color:var(--gris-medio)}
+.rr-nombre{flex:1;font-size:15px;font-weight:600;color:var(--negro)}
+.rr-pts{font-size:13px;font-weight:800;color:var(--acento-deep)}
+.retos-total{margin:0 20px 18px;background:var(--acento-soft);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.rt-label{font-size:13px;color:var(--acento-deep);font-weight:600}
+.rt-val{font-size:20px;font-weight:900;color:var(--acento-deep)}
+
+/* ====== MEDIDAS ====== */
+#medidas-screen{background:var(--gris-claro)}
+.med-header{background:white;padding:56px 24px 24px;border-radius:0 0 var(--radio-xl) var(--radio-xl);box-shadow:var(--sombra)}
+.med-header h2{font-size:24px;font-weight:900;margin-bottom:4px}
+.med-header p{font-size:14px;color:var(--gris-medio)}
+.med-content{padding:20px 16px;display:flex;flex-direction:column;gap:14px}
+.med-form{background:white;border-radius:var(--radio-lg);padding:20px;box-shadow:var(--sombra)}
+.med-form h3{font-size:16px;font-weight:800;margin-bottom:16px}
+.med-inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.med-field label{font-size:12px;font-weight:700;color:var(--gris-medio);text-transform:uppercase;letter-spacing:.6px;display:block;margin-bottom:6px}
+.med-field input{width:100%;padding:12px 14px;border:2px solid var(--borde);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:16px;font-weight:700;outline:none;transition:border-color .2s;background:var(--gris-claro);color:var(--negro);text-align:center}
+.med-field input:focus{border-color:var(--acento-deep);background:white}
+.med-field .med-unit{font-size:11px;color:var(--gris-medio);text-align:center;margin-top:4px;font-weight:600}
+.grafica-card{background:white;border-radius:var(--radio-lg);padding:20px;box-shadow:var(--sombra)}
+.grafica-card h3{font-size:16px;font-weight:800;margin-bottom:6px}
+.grafica-tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.gtab{padding:6px 14px;border-radius:20px;border:2px solid var(--borde);background:white;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;cursor:pointer;color:var(--gris-medio);transition:all .2s}
+.gtab.active{border-color:var(--acento-deep);background:var(--acento-soft);color:var(--acento-deep)}
+.grafica-area{height:160px;position:relative}
+canvas#grafica{width:100%;height:100%}
+.historial-card{background:white;border-radius:var(--radio-lg);padding:20px;box-shadow:var(--sombra)}
+.historial-card h3{font-size:16px;font-weight:800;margin-bottom:14px}
+.hist-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--borde)}
+.hist-row:last-child{border-bottom:none}
+.hist-fecha{font-size:13px;color:var(--gris-medio);font-weight:500}
+.hist-val{font-size:15px;font-weight:800;color:var(--negro)}
+.hist-diff{font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px}
+.hist-diff.baja{background:#D1FAE5;color:#065F46}
+.hist-diff.sube{background:#FEE2E2;color:#991B1B}
+.hist-diff.igual{background:var(--gris-claro);color:var(--gris-medio)}
+
+/* ====== HISTORIAL ====== */
+#historial-screen{background:var(--gris-claro)}
+.hist-header{background:white;padding:56px 24px 24px;border-radius:0 0 var(--radio-xl) var(--radio-xl);box-shadow:var(--sombra)}
+.hist-content{padding:20px 16px;display:flex;flex-direction:column;gap:14px}
+.semana-hist-card{background:white;border-radius:var(--radio-lg);box-shadow:var(--sombra);overflow:hidden}
+.shc-header{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.shc-header h4{font-size:15px;font-weight:800}
+.shc-badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px}
+.shc-badge.completa{background:#D1FAE5;color:#065F46}
+.shc-badge.parcial{background:#FEF3C7;color:#92400E}
+.shc-body{display:none;border-top:1px solid var(--borde)}
+.shc-body.open{display:block}
+.shc-dia{padding:12px 20px;border-bottom:1px solid var(--borde);display:flex;justify-content:space-between;align-items:center}
+.shc-dia:last-child{border-bottom:none}
+.shc-dia-name{font-size:14px;font-weight:600;color:var(--negro)}
+.shc-dia-prog{font-size:13px;color:var(--gris-medio)}
+
+/* ====== NAV BAR ====== */
+.navbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:white;border-top:1px solid var(--borde);display:flex;padding:8px 0 24px;z-index:100}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:6px 0;transition:opacity .15s}
+.nav-item .ni-icon{font-size:22px}
+.nav-item .ni-label{font-size:10px;font-weight:700;color:var(--gris-medio);text-transform:uppercase;letter-spacing:.5px}
+.nav-item.active .ni-label{color:var(--acento-deep)}
+
+/* ====== TOAST ====== */
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--negro);color:white;padding:12px 22px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;transition:all .3s;z-index:200;white-space:nowrap;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ====== PANEL ADMIN ====== */
+#admin-screen{background:var(--gris-claro)}
+.admin-header{background:var(--negro);padding:56px 24px 24px}
+.admin-header h2{color:white;font-size:24px;font-weight:900;margin-bottom:4px}
+.admin-header p{color:rgba(255,255,255,.5);font-size:14px}
+.admin-content{padding:20px 16px;display:flex;flex-direction:column;gap:14px}
+.cliente-card{background:white;border-radius:var(--radio-lg);padding:18px 20px;box-shadow:var(--sombra);display:flex;align-items:center;gap:14px;cursor:pointer;transition:transform .15s}
+.cliente-card:active{transform:scale(.98)}
+.cc-avatar{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:white;flex-shrink:0}
+.cc-info{flex:1}
+.cc-nombre{font-size:16px;font-weight:800;color:var(--negro)}
+.cc-sub{font-size:13px;color:var(--gris-medio);margin-top:2px}
+.cc-prog{font-size:13px;font-weight:700;color:var(--acento-deep)}
+.cc-arrow{font-size:18px;color:var(--gris-medio)}
+
+/* ====== PIN ====== */
+.pin-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;z-index:300;backdrop-filter:blur(4px)}
+.pin-modal{background:white;border-radius:28px 28px 0 0;padding:28px 24px 40px;width:100%;display:flex;flex-direction:column;gap:14px}
+.pin-modal h3{font-size:20px;font-weight:900;text-align:center}
+.pin-modal p{font-size:14px;color:var(--gris-medio);text-align:center}
+.pin-dots{display:flex;justify-content:center;gap:14px;margin:4px 0}
+.pin-dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--borde);transition:all .15s}
+.pin-dot.full{background:var(--acento-deep);border-color:var(--acento-deep)}
+.pin-teclado{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pin-tecla{padding:16px;border:2px solid var(--borde);border-radius:14px;background:white;font-family:'DM Sans',sans-serif;font-size:22px;font-weight:800;cursor:pointer;transition:background .1s;color:var(--negro)}
+.pin-tecla:active{background:var(--gris-claro)}
+.pin-tecla.vacio{border:none;background:none;cursor:default}
+.pin-error{color:#DC2626;font-size:14px;font-weight:700;text-align:center;min-height:20px}
+</style>
+</head>
+<body>
+
+<!-- ====== LOGIN ====== -->
+<div class="screen active" id="login">
+  <div class="login-logo">
+    <div class="elan-wordmark">ÉLAN</div>
+    <div class="elan-tagline">Impulso · Arranque · Energía vital</div>
+  </div>
+  <h1>Tu mejor versión<br>empieza aquí</h1>
+  <p>Accede con tu nombre y código<br>para ver tu plan personalizado</p>
+  <div class="input-group">
+    <label>Tu nombre</label>
+    <input type="text" id="login-nombre" placeholder="Ej: María" autocomplete="off">
+  </div>
+  <div class="input-group">
+    <label>Código de acceso</label>
+    <input type="text" id="login-codigo" placeholder="Tu código personal" autocomplete="off" style="letter-spacing:4px">
+  </div>
+  <button class="btn-primary" onclick="loginCliente()" style="margin-top:8px">Entrar →</button>
+  <div class="login-divider">— o —</div>
+  <button class="btn-trainer" onclick="mostrarPinAdmin()">Panel de entrenadora 🏋️</button>
+</div>
+
+<!-- ====== ONBOARDING ====== -->
+<div class="screen" id="onboarding">
+  <div class="ob-header">
+    <div class="step-label" id="ob-step-label">Paso 1 de 8</div>
+    <h2 id="ob-titulo">¿Cuál es tu objetivo?</h2>
+    <p id="ob-subtitulo">Tu plan se adapta completamente a lo que quieres conseguir</p>
+    <div class="progress-bar"><div class="progress-fill" id="ob-progress" style="width:12%"></div></div>
+  </div>
+  <div class="scroll-content">
+    <div class="ob-body">
+
+      <!-- PASO 1: objetivo -->
+      <div class="ob-step active" id="ob-step-1">
+        <div class="option-card" onclick="selectOption(this,'objetivo','perder_peso')">
+          <div class="oc-icon">🔥</div>
+          <div class="oc-text"><div class="oc-title">Perder peso</div><div class="oc-sub">Quemo grasa y me pongo en forma</div></div>
+          <div class="oc-check"></div>
+        </div>
+        <div class="option-card" onclick="selectOption(this,'objetivo','ganar_musculo')">
+          <div class="oc-icon">💪</div>
+          <div class="oc-text"><div class="oc-title">Ganar músculo</div><div class="oc-sub">Aumento masa muscular y fuerza</div></div>
+          <div class="oc-check"></div>
+        </div>
+        <div class="option-card" onclick="selectOption(this,'objetivo','tonificar')">
+          <div class="oc-icon">✨</div>
+          <div class="oc-text"><div class="oc-title">Tonificar</div><div class="oc-sub">Defino mi cuerpo sin ganar volumen</div></div>
+          <div class="oc-check"></div>
+        </div>
+        <div class="option-card" onclick="selectOption(this,'objetivo','resistencia')">
+          <div class="oc-icon">🏃</div>
+          <div class="oc-text"><div class="oc-title">Mejorar resistencia</div><div class="oc-sub">Más aguante y energía en el día a día</div></div>
+          <div class="oc-check"></div>
+        </div>
+        <div class="option-card" onclick="selectOption(this,'objetivo','salud')">
+          <div class="oc-icon">❤️</div>
+          <div class="oc-text"><div class="oc-title">Salud general</div><div class="oc-sub">Moverme más y sentirme mejor</div></div>
+          <div class="oc-check"></div>
+        </div>
+      </div>
+
+      <!-- PASO 2: nivel -->
+      <div class="ob-step" id="ob-step-2">
+        <div class="option-card" onclick="selectOption(this,'nivel','principiante')">
+          <div class="oc-icon">🌱</div>
+          <div class="oc-text"><div class="oc-title">Principiante</div><div class="oc-sub">Llevo poco tiempo o acabo de empezar</div></div>
+          <div class="oc-check"></div>
+        </div>
+        <div class="option-card" onclick="selectOption(this,'nivel','intermedio')">
+          <div class="oc-icon">⚡</div>
+          <div class="oc-text"><div class="oc-title">Intermedio</div><div class="oc-sub">Entreno con regularidad desde hace meses</div></div>
+          <div class="oc-check"></div>
+        </div>
+        <div class="option-card" onclick="selectOption(this,'nivel','avanzado')">
+          <div class="oc-icon">🔱</div>
+          <div class="oc-text"><div class="oc-title">Avanzado</div><div class="oc-sub">Llevo años entrenando con intensidad</div></div>
+          <div class="oc-check"></div>
+        </div>
+      </div>
+
+      <!-- PASO 3: días -->
+      <div class="ob-step" id="ob-step-3">
+        <p style="font-size:14px;color:var(--gris-medio);margin-bottom:4px">Selecciona los días que puedes entrenar</p>
+        <div class="days-grid">
+          <button class="day-btn" onclick="toggleDia(this,'L')">L</button>
+          <button class="day-btn" onclick="toggleDia(this,'M')">M</button>
+          <button class="day-btn" onclick="toggleDia(this,'X')">X</button>
+          <button class="day-btn" onclick="toggleDia(this,'J')">J</button>
+          <button class="day-btn" onclick="toggleDia(this,'V')">V</button>
+          <button class="day-btn" onclick="toggleDia(this,'S')">S</button>
+          <button class="day-btn" onclick="toggleDia(this,'D')">D</button>
+        </div>
+      </div>
+
+      <!-- PASO 4: dónde -->
+      <div class="ob-step" id="ob-step-4">
+        <div class="option-card" onclick="selectOption(this,'lugar','gimnasio');toggleEquip(false)">
+          <div class="oc-icon">🏋️</div>
+          <div class="oc-text"><div class="oc-title">En el gimnasio</div><div class="oc-sub">Tengo acceso a máquinas y pesas</div></div>
+          <div class="oc-check"></div>
+        </div>
+        <div class="option-card" onclick="selectOption(this,'lugar','casa');toggleEquip(true)">
+          <div class="oc-icon">🏠</div>
+          <div class="oc-text"><div class="oc-title">En casa</div><div class="oc-sub">Entreno desde mi propio espacio</div></div>
+          <div class="oc-check"></div>
+        </div>
+        <div class="option-card" onclick="selectOption(this,'lugar','ambos');toggleEquip(true)">
+          <div class="oc-icon">🔄</div>
+          <div class="oc-text"><div class="oc-title">Las dos opciones</div><div class="oc-sub">A veces gimnasio, a veces casa</div></div>
+          <div class="oc-check"></div>
+        </div>
+        <div id="equip-section" style="display:none">
+          <p style="font-size:13px;font-weight:700;color:var(--gris-medio);text-transform:uppercase;letter-spacing:.8px;margin:8px 0 10px">Equipamiento en casa</p>
+          <div class="equip-grid">
+            <div class="equip-card" onclick="toggleEquipItem(this,'mancuernas')"><div class="eq-icon">🏋️</div><div class="eq-name">Mancuernas</div></div>
+            <div class="equip-card" onclick="toggleEquipItem(this,'barra')"><div class="eq-icon">⚡</div><div class="eq-name">Barra y discos</div></div>
+            <div class="equip-card" onclick="toggleEquipItem(this,'bandas')"><div class="eq-icon">🟡</div><div class="eq-name">Bandas</div></div>
+            <div class="equip-card" onclick="toggleEquipItem(this,'kettlebell')"><div class="eq-icon">🔔</div><div class="eq-name">Kettlebell</div></div>
+            <div class="equip-card" onclick="toggleEquipItem(this,'banco')"><div class="eq-icon">🪑</div><div class="eq-name">Banco</div></div>
+            <div class="equip-card" onclick="toggleEquipItem(this,'cardio')"><div class="eq-icon">🚲</div><div class="eq-name">Cardio</div></div>
+            <div class="equip-card" onclick="toggleEquipItem(this,'esterilla')"><div class="eq-icon">🟩</div><div class="eq-name">Esterilla</div></div>
+            <div class="equip-card" onclick="toggleEquipItem(this,'corporal')"><div class="eq-icon">🙌</div><div class="eq-name">Peso corporal</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PASO 5: lesiones -->
+      <div class="ob-step" id="ob-step-5">
+        <div class="option-card" onclick="selectOption(this,'lesiones','ninguna')">
+          <div class="oc-icon">✅</div>
+          <div class="oc-text"><div class="oc-title">Sin lesiones</div><div class="oc-sub">Puedo entrenar sin restricciones</div></div>
+          <div class="oc-check"></div>
+        </div>
+        <div class="option-card" onclick="selectOption(this,'lesiones','rodilla')">
+          <div class="oc-icon">🦵</div>
+          <div class="oc-text"><div class="oc-title">Rodilla</div><div class="oc-sub">Problemas o molestias en la rodilla</div></div>
+          <div class="oc-check"></div>
+        </div>
+        <div class="option-card" onclick="selectOption(this,'lesiones','espalda')">
+          <div class="oc-icon">🔙</div>
+          <div class="oc-text"><div class="oc-title">Espalda o lumbar</div><div class="oc-sub">Molestias en la zona lumbar o cervical</div></div>
+          <div class="oc-check"></div>
+        </div>
+        <div class="option-card" onclick="selectOption(this,'lesiones','hombro')">
+          <div class="oc-icon">💪</div>
+          <div class="oc-text"><div class="oc-title">Hombro</div><div class="oc-sub">Problemas en el manguito rotador u hombro</div></div>
+          <div class="oc-check"></div>
+        </div>
+        <div class="option-card" onclick="selectOption(this,'lesiones','otra')">
+          <div class="oc-icon">📝</div>
+          <div class="oc-text"><div class="oc-title">Otra</div><div class="oc-sub">Cuéntame más abajo</div></div>
+          <div class="oc-check"></div>
+        </div>
+        <textarea class="lesion-input" id="lesion-extra" placeholder="Cuéntame más sobre tu lesión o zona a evitar (opcional)..." style="display:none"></textarea>
+      </div>
+
+      <!-- PASO 6: sueño -->
+      <div class="ob-step" id="ob-step-6">
+        <p style="font-size:14px;color:var(--gris-medio)">¿Cuántas horas duermes de media?</p>
+        <div class="sleep-row">
+          <button class="sleep-btn" onclick="selectSleep(this,'menos5')">- de 5h</button>
+          <button class="sleep-btn" onclick="selectSleep(this,'5a6')">5-6h</button>
+          <button class="sleep-btn" onclick="selectSleep(this,'7a8')">7-8h</button>
+          <button class="sleep-btn" onclick="selectSleep(this,'mas8')">+ de 8h</button>
+        </div>
+      </div>
+
+      <!-- PASO 7: dieta -->
+      <div class="ob-step" id="ob-step-7">
+        <div class="option-card" onclick="selectOption(this,'dieta','ninguna')">
+          <div class="oc-icon">🍽️</div>
+          <div class="oc-text"><div class="oc-title">Sin restricciones</div><div class="oc-sub">Como de todo</div></div>
+          <div class="oc-check"></div>
+        </div>
+        <div class="option-card" onclick="selectOption(this,'dieta','vegetariana')">
+          <div class="oc-icon">🥦</div>
+          <div class="oc-text"><div class="oc-title">Vegetariana</div><div class="oc-sub">Sin carne ni pescado</div></div>
+          <div class="oc-check"></div>
+        </div>
+        <div class="option-card" onclick="selectOption(this,'dieta','vegana')">
+          <div class="oc-icon">🌱</div>
+          <div class="oc-text"><div class="oc-title">Vegana</div><div class="oc-sub">Sin ningún producto animal</div></div>
+          <div class="oc-check"></div>
+        </div>
+        <div class="option-card" onclick="selectOption(this,'dieta','sin_gluten')">
+          <div class="oc-icon">🌾</div>
+          <div class="oc-text"><div class="oc-title">Sin gluten</div><div class="oc-sub">Celiaquía o intolerancia al gluten</div></div>
+          <div class="oc-check"></div>
+        </div>
+        <div class="option-card" onclick="selectOption(this,'dieta','sin_lactosa')">
+          <div class="oc-icon">🥛</div>
+          <div class="oc-text"><div class="oc-title">Sin lactosa</div><div class="oc-sub">Intolerancia a la lactosa</div></div>
+          <div class="oc-check"></div>
+        </div>
+      </div>
+
+      <!-- PASO 8: bienvenida -->
+      <div class="ob-step" id="ob-step-8">
+        <div class="ob-welcome">
+          <div class="big-emoji">🎉</div>
+          <h3>¡Todo listo!</h3>
+          <p>Tu entrenadora ya tiene tu ficha completa.<br>En breve tendrás tu plan personalizado.</p>
+        </div>
+      </div>
+
+    </div>
+    <div class="ob-nav">
+      <button class="btn-secondary" id="ob-btn-back" onclick="obAnterior()" style="display:none;width:100px;flex-shrink:0">← Atrás</button>
+      <button class="btn-primary" id="ob-btn-next" onclick="obSiguiente()">Siguiente →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====== HOME ====== -->
+<div class="screen" id="home">
+  <div class="home-header">
+    <div class="greeting">¡Hola de nuevo,</div>
+    <h2 id="home-nombre">María! 👋</h2>
+    <div class="fecha" id="home-fecha"></div>
+    <div class="stats-row">
+      <div class="stat-mini"><div class="sm-val" id="stat-ejercicios">0/6</div><div class="sm-label">Ejercicios</div></div>
+      <div class="stat-mini"><div class="sm-val" id="stat-agua">0/8</div><div class="sm-label">Agua</div></div>
+      <div class="stat-mini"><div class="sm-val" id="stat-pts">0</div><div class="sm-label">Puntos</div></div>
+    </div>
+  </div>
+  <div class="scroll-content">
+    <div class="home-content">
+
+      <!-- Mensaje -->
+      <div class="msg-card">
+        <div class="mc-label">💬 Mensaje de tu entrenadora</div>
+        <div class="mc-text" id="home-msg">¡Esta semana es tuya! Confía en el proceso y en lo que ya has avanzado. Cada entrenamiento cuenta. 💪</div>
+        <div class="mc-firma">— Tu entrenadora</div>
+      </div>
+
+      <!-- Entrenamiento hoy -->
+      <div class="workout-today">
+        <div class="wt-header">
+          <div><div class="wt-tag">HOY</div><h3 id="wt-titulo" style="margin-top:6px">Tren superior</h3></div>
+          <div style="text-align:right"><div style="font-size:24px;font-weight:900;color:var(--acento-deep)" id="wt-completados">0</div><div style="font-size:11px;color:var(--gris-medio);font-weight:600">hechos</div></div>
+        </div>
+        <div class="wt-tipo" id="wt-tipo">Fuerza · 45 min aprox.</div>
+        <div id="ejercicios-lista"></div>
+        <div class="wt-progress">
+          <div class="wt-prog-label"><span>Progreso de hoy</span><span id="wt-pct">0%</span></div>
+          <div class="prog-bar-bg"><div class="prog-bar-fill" id="wt-prog-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <!-- Semana completa -->
+      <div class="semana-card">
+        <div class="sc-header" onclick="toggleSemana()">
+          <h3>📅 Plan semanal</h3>
+          <span class="sc-toggle" id="sc-toggle">▼</span>
+        </div>
+        <div class="semana-dias" id="semana-dias"></div>
+      </div>
+
+      <!-- Menú del día -->
+      <div class="menu-card">
+        <div class="mc2-header">
+          <span style="font-size:22px">🥗</span>
+          <h3>Menú de hoy</h3>
+        </div>
+        <div class="comida-row">
+          <div class="cr-tiempo"><div class="ct-label">Desayuno</div></div>
+          <div class="cr-desc" id="menu-desayuno">Avena con leche vegetal, plátano y una cucharada de mantequilla de cacahuete</div>
+        </div>
+        <div class="comida-row">
+          <div class="cr-tiempo"><div class="ct-label">Comida</div></div>
+          <div class="cr-desc" id="menu-comida">Arroz integral con pechuga de pollo a la plancha y brócoli al vapor</div>
+        </div>
+        <div class="comida-row">
+          <div class="cr-tiempo"><div class="ct-label" style="color:var(--acento-deep)">Snack</div></div>
+          <div class="cr-desc" id="menu-snack">Yogur griego con nueces y una pieza de fruta</div>
+        </div>
+        <div class="comida-row">
+          <div class="cr-tiempo"><div class="ct-label">Cena</div></div>
+          <div class="cr-desc" id="menu-cena">Salmón al horno con patata dulce y ensalada verde</div>
+        </div>
+      </div>
+
+      <!-- Agua -->
+      <div class="agua-card">
+        <div class="ac-header">
+          <h3>💧 Agua</h3>
+          <span class="ac-meta" id="agua-meta-badge">Meta: 8 vasos</span>
+        </div>
+        <div class="vasos-row" id="vasos-row"></div>
+        <div class="agua-prog-bg"><div class="agua-prog-fill" id="agua-prog" style="width:0%"></div></div>
+        <div class="agua-info-row" style="margin-top:8px">
+          <span class="agua-count" id="agua-count">0 de 8 vasos</span>
+          <button class="btn-reset" onclick="resetAgua()">Reiniciar</button>
+        </div>
+      </div>
+
+      <!-- Retos -->
+      <div class="retos-card">
+        <div class="rc-header">
+          <h3>🏆 Retos de hoy</h3>
+          <span class="rc-pts" id="rc-pts-badge">0 pts</span>
+        </div>
+        <div id="retos-lista"></div>
+        <div class="retos-total">
+          <span class="rt-label">Puntos acumulados hoy</span>
+          <span class="rt-val" id="retos-total-pts">0 ⭐</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <nav class="navbar">
+    <div class="nav-item active" onclick="goTo('home')"><div class="ni-icon">🏠</div><div class="ni-label">Inicio</div></div>
+    <div class="nav-item" onclick="goTo('medidas-screen')"><div class="ni-icon">📊</div><div class="ni-label">Medidas</div></div>
+    <div class="nav-item" onclick="goTo('historial-screen')"><div class="ni-icon">📅</div><div class="ni-label">Historial</div></div>
+  </nav>
+</div>
+
+<!-- ====== MEDIDAS ====== -->
+<div class="screen" id="medidas-screen">
+  <div class="med-header">
+    <button class="btn-ghost" onclick="goTo('home')" style="margin-bottom:12px;display:flex;align-items:center;gap:6px;color:var(--gris-medio)">← Inicio</button>
+    <h2>📊 Mis medidas</h2>
+    <p>Registra tu evolución semana a semana</p>
+  </div>
+  <div class="scroll-content">
+    <div class="med-content">
+      <div class="med-form">
+        <h3>Registrar medidas de hoy</h3>
+        <div class="med-inputs">
+          <div class="med-field"><label>Peso</label><input type="number" id="med-peso" placeholder="70.5"><div class="med-unit">kg</div></div>
+          <div class="med-field"><label>Pecho</label><input type="number" id="med-pecho" placeholder="90"><div class="med-unit">cm</div></div>
+          <div class="med-field"><label>Cintura</label><input type="number" id="med-cintura" placeholder="75"><div class="med-unit">cm</div></div>
+          <div class="med-field"><label>Cadera</label><input type="number" id="med-cadera" placeholder="95"><div class="med-unit">cm</div></div>
+          <div class="med-field"><label>Brazo izq.</label><input type="number" id="med-brazo-i" placeholder="32"><div class="med-unit">cm</div></div>
+          <div class="med-field"><label>Brazo der.</label><input type="number" id="med-brazo-d" placeholder="32"><div class="med-unit">cm</div></div>
+        </div>
+        <button class="btn-primary" onclick="guardarMedidas()" style="margin-top:16px">Guardar medidas</button>
+      </div>
+
+      <div class="grafica-card">
+        <h3>Evolución</h3>
+        <div class="grafica-tabs" id="grafica-tabs">
+          <button class="gtab active" onclick="cambiarMetrica(this,'peso')">Peso</button>
+          <button class="gtab" onclick="cambiarMetrica(this,'cintura')">Cintura</button>
+          <button class="gtab" onclick="cambiarMetrica(this,'pecho')">Pecho</button>
+          <button class="gtab" onclick="cambiarMetrica(this,'cadera')">Cadera</button>
+        </div>
+        <div class="grafica-area"><canvas id="grafica"></canvas></div>
+      </div>
+
+      <div class="historial-card">
+        <h3>Últimos registros — <span id="hist-metrica-label">Peso</span></h3>
+        <div id="hist-registros"></div>
+      </div>
+    </div>
+  </div>
+  <nav class="navbar">
+    <div class="nav-item" onclick="goTo('home')"><div class="ni-icon">🏠</div><div class="ni-label">Inicio</div></div>
+    <div class="nav-item active" onclick="goTo('medidas-screen')"><div class="ni-icon">📊</div><div class="ni-label">Medidas</div></div>
+    <div class="nav-item" onclick="goTo('historial-screen')"><div class="ni-icon">📅</div><div class="ni-label">Historial</div></div>
+  </nav>
+</div>
+
+<!-- ====== HISTORIAL ====== -->
+<div class="screen" id="historial-screen">
+  <div class="hist-header">
+    <button class="btn-ghost" onclick="goTo('home')" style="margin-bottom:12px;display:flex;align-items:center;gap:6px;color:var(--gris-medio)">← Inicio</button>
+    <h2 style="font-size:24px;font-weight:900;margin-bottom:4px">📅 Historial</h2>
+    <p style="font-size:14px;color:var(--gris-medio)">Tus semanas de entrenamiento</p>
+  </div>
+  <div class="scroll-content">
+    <div class="hist-content" id="historial-content"></div>
+  </div>
+  <nav class="navbar">
+    <div class="nav-item" onclick="goTo('home')"><div class="ni-icon">🏠</div><div class="ni-label">Inicio</div></div>
+    <div class="nav-item" onclick="goTo('medidas-screen')"><div class="ni-icon">📊</div><div class="ni-label">Medidas</div></div>
+    <div class="nav-item active" onclick="goTo('historial-screen')"><div class="ni-icon">📅</div><div class="ni-label">Historial</div></div>
+  </nav>
+</div>
+
+<!-- ====== ADMIN ====== -->
+<div class="screen" id="admin-screen">
+  <div class="admin-header">
+    <button class="btn-ghost" onclick="goTo('login')" style="color:rgba(255,255,255,.8);margin-bottom:12px;display:flex;align-items:center;gap:6px">← Salir</button>
+    <h2>Panel de entrenadora</h2>
+    <p>Gestiona a tus 4 clientes</p>
+  </div>
+  <div class="scroll-content">
+    <div class="admin-content">
+      <div class="cliente-card" onclick="verCliente('Maria')">
+        <div class="cc-avatar" style="background:linear-gradient(135deg,var(--naranja),var(--rosa))">M</div>
+        <div class="cc-info"><div class="cc-nombre">María García</div><div class="cc-sub">Tonificar · Intermedia · 4 días/sem</div><div class="cc-prog">Semana 3 · 75% completado</div></div>
+        <div class="cc-arrow">›</div>
+      </div>
+      <div class="cliente-card" onclick="verCliente('Carlos')">
+        <div class="cc-avatar" style="background:linear-gradient(135deg,var(--acento-deep),#3B82F6)">C</div>
+        <div class="cc-info"><div class="cc-nombre">Carlos Ruiz</div><div class="cc-sub">Ganar músculo · Avanzado · 5 días/sem</div><div class="cc-prog">Semana 5 · 90% completado</div></div>
+        <div class="cc-arrow">›</div>
+      </div>
+      <div class="cliente-card" onclick="verCliente('Laura')">
+        <div class="cc-avatar" style="background:linear-gradient(135deg,var(--rosa),var(--acento-deep))">L</div>
+        <div class="cc-info"><div class="cc-nombre">Laura Martín</div><div class="cc-sub">Perder peso · Principiante · 3 días/sem</div><div class="cc-prog">Semana 1 · 60% completado</div></div>
+        <div class="cc-arrow">›</div>
+      </div>
+      <div class="cliente-card" onclick="verCliente('Ana')">
+        <div class="cc-avatar" style="background:linear-gradient(135deg,#10B981,#3B82F6)">A</div>
+        <div class="cc-info"><div class="cc-nombre">Ana López</div><div class="cc-sub">Salud general · Intermedia · 4 días/sem</div><div class="cc-prog">Semana 2 · 50% completado</div></div>
+        <div class="cc-arrow">›</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PIN overlay -->
+<div class="pin-overlay" id="pin-overlay" style="display:none">
+  <div class="pin-modal">
+    <h3>🔐 Acceso entrenadora</h3>
+    <p>Introduce tu PIN</p>
+    <div class="pin-dots">
+      <div class="pin-dot" id="pd0"></div><div class="pin-dot" id="pd1"></div>
+      <div class="pin-dot" id="pd2"></div><div class="pin-dot" id="pd3"></div>
+    </div>
+    <div class="pin-error" id="pin-error"></div>
+    <div class="pin-teclado">
+      <button class="pin-tecla" onclick="pinTecla('1')">1</button>
+      <button class="pin-tecla" onclick="pinTecla('2')">2</button>
+      <button class="pin-tecla" onclick="pinTecla('3')">3</button>
+      <button class="pin-tecla" onclick="pinTecla('4')">4</button>
+      <button class="pin-tecla" onclick="pinTecla('5')">5</button>
+      <button class="pin-tecla" onclick="pinTecla('6')">6</button>
+      <button class="pin-tecla" onclick="pinTecla('7')">7</button>
+      <button class="pin-tecla" onclick="pinTecla('8')">8</button>
+      <button class="pin-tecla" onclick="pinTecla('9')">9</button>
+      <button class="pin-tecla vacio"></button>
+      <button class="pin-tecla" onclick="pinTecla('0')">0</button>
+      <button class="pin-tecla" onclick="pinBorrar()">⌫</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const PIN='1234';
+let pinActual='';
+let obPaso=1;
+const obTotalPasos=8;
+let obDatos={objetivo:'',nivel:'',dias:[],lugar:'',equipamiento:[],lesiones:'',lesionExtra:'',sueno:'',dieta:''};
+let agua=0,metaAgua=8;
+let retosState=[];
+let ejerciciosState=[];
+let metricaActual='peso';
+let graficaChart=null;
+
+const datosDemo={
+  nombre:'María',
+  mensaje:'¡Esta semana es tuya! Confía en el proceso. Cada entrenamiento cuenta. 💪',
+  entrenamiento:{
+    hoy:{titulo:'Tren superior',tipo:'Fuerza · 45 min aprox.',ejercicios:[
+      {nombre:'Press banca',detalle:'4 series × 10 reps',badge:'Fuerza'},
+      {nombre:'Remo con barra',detalle:'4 series × 10 reps',badge:'Espalda'},
+      {nombre:'Press militar',detalle:'3 series × 12 reps',badge:'Hombro'},
+      {nombre:'Curl de bíceps',detalle:'3 series × 15 reps',badge:'Bíceps'},
+      {nombre:'Tríceps polea',detalle:'3 series × 15 reps',badge:'Tríceps'},
+      {nombre:'Plancha',detalle:'3 series × 45 seg',badge:'Core'}
+    ]},
+    semana:[
+      {dia:'L',nombre:'Lunes',tipo:'Tren inferior',ejercicios:'Sentadilla · Peso muerto · Zancadas · Gemelos'},
+      {dia:'M',nombre:'Martes',tipo:'Tren superior',ejercicios:'Press banca · Remo · Press militar · Curl · Tríceps'},
+      {dia:'X',nombre:'Miércoles',tipo:'Descanso activo',ejercicios:null,descanso:true},
+      {dia:'J',nombre:'Jueves',tipo:'Cardio + Core',ejercicios:'30 min HIIT · Plancha · Crunch · Russion twist'},
+      {dia:'V',nombre:'Viernes',tipo:'Cuerpo completo',ejercicios:'Burpees · Sentadilla · Dominadas · Push-ups · Kettlebell'},
+      {dia:'S',nombre:'Sábado',tipo:'Descanso',ejercicios:null,descanso:true},
+      {dia:'D',nombre:'Domingo',tipo:'Descanso',ejercicios:null,descanso:true}
+    ]
+  },
+  menu:{desayuno:'Avena con leche vegetal, plátano y mantequilla de cacahuete',comida:'Arroz integral con pechuga de pollo y brócoli al vapor',snack:'Yogur griego con nueces y una pieza de fruta',cena:'Salmón al horno con patata dulce y ensalada verde'},
+  retos:[
+    {nombre:'Completar el entreno de hoy',pts:40},
+    {nombre:'Beber 8 vasos de agua',pts:20},
+    {nombre:'Dormir 7-8 horas esta noche',pts:15},
+    {nombre:'No picar entre horas',pts:25}
+  ],
+  medidas:[
+    {fecha:'10 Jun',peso:68.5,cintura:74,pecho:89,cadera:94},
+    {fecha:'3 Jun',peso:69.2,cintura:75,pecho:89,cadera:95},
+    {fecha:'27 May',peso:70.1,cintura:76,pecho:90,cadera:96},
+    {fecha:'20 May',peso:71.0,cintura:77,pecho:91,cadera:97}
+  ]
+};
+
+function goTo(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  if(id==='medidas-screen') renderGrafica();
+  if(id==='historial-screen') renderHistorial();
+}
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// ====== LOGIN ======
+function loginCliente(){
+  const n=document.getElementById('login-nombre').value.trim();
+  const c=document.getElementById('login-codigo').value.trim();
+  if(!n||!c){toast('Introduce tu nombre y código');return;}
+  // Demo: cualquier combinación entra
+  const ficha=localStorage.getItem('fitapp_ficha_'+n.toLowerCase());
+  if(!ficha){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById('onboarding').classList.add('active');
+  } else {
+    iniciarHome(n);
+  }
+}
+
+// ====== ONBOARDING ======
+const obTitulos=[
+  '','¿Cuál es tu objetivo?','¿Cuál es tu nivel?','¿Qué días entrenas?',
+  '¿Dónde entrenas?','¿Tienes alguna lesión?','¿Cuánto duermes?',
+  '¿Sigues alguna dieta?','¡Ficha completada!'
+];
+const obSubs=[
+  '','Tu plan se adapta a lo que quieres conseguir','Esto nos ayuda a calibrar la intensidad',
+  'Selecciona todos los días disponibles','Adaptamos los ejercicios a tu espacio',
+  'Así evitamos zonas de riesgo','El descanso es parte del entrenamiento',
+  'El menú se adapta a tus necesidades','Tu entrenadora ya tiene todo lo que necesita'
+];
+
+function obActualizar(){
+  document.getElementById('ob-step-label').textContent=`Paso ${obPaso} de ${obTotalPasos}`;
+  document.getElementById('ob-titulo').textContent=obTitulos[obPaso];
+  document.getElementById('ob-subtitulo').textContent=obSubs[obPaso];
+  document.getElementById('ob-progress').style.width=(obPaso/obTotalPasos*100)+'%';
+  document.querySelectorAll('.ob-step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('ob-step-'+obPaso).classList.add('active');
+  document.getElementById('ob-btn-back').style.display=obPaso>1?'block':'none';
+  document.getElementById('ob-btn-next').textContent=obPaso===obTotalPasos?'¡Empezar! 🚀':'Siguiente →';
+}
+
+function obSiguiente(){
+  if(obPaso===obTotalPasos){
+    const n=document.getElementById('login-nombre').value.trim()||'Usuario';
+    localStorage.setItem('fitapp_ficha_'+n.toLowerCase(),JSON.stringify(obDatos));
+    iniciarHome(n);
+    return;
+  }
+  obPaso++;obActualizar();
+}
+
+function obAnterior(){if(obPaso>1){obPaso--;obActualizar();}}
+
+function selectOption(el,campo,val){
+  el.closest('.ob-step').querySelectorAll('.option-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  el.querySelector('.oc-check').textContent='✓';
+  el.closest('.ob-step').querySelectorAll('.option-card:not(.selected) .oc-check').forEach(c=>c.textContent='');
+  obDatos[campo]=val;
+  if(campo==='lesiones'&&val==='otra') document.getElementById('lesion-extra').style.display='block';
+  else if(campo==='lesiones') document.getElementById('lesion-extra').style.display='none';
+}
+
+function toggleDia(el,dia){
+  el.classList.toggle('selected');
+  if(el.classList.contains('selected')&&!obDatos.dias.includes(dia)) obDatos.dias.push(dia);
+  else obDatos.dias=obDatos.dias.filter(d=>d!==dia);
+}
+
+function toggleEquip(show){document.getElementById('equip-section').style.display=show?'block':'none';}
+
+function toggleEquipItem(el,item){
+  el.classList.toggle('selected');
+  if(el.classList.contains('selected')&&!obDatos.equipamiento.includes(item)) obDatos.equipamiento.push(item);
+  else obDatos.equipamiento=obDatos.equipamiento.filter(e=>e!==item);
+}
+
+function selectSleep(el,val){
+  document.querySelectorAll('.sleep-btn').forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');obDatos.sueno=val;
+}
+
+// ====== HOME ======
+function iniciarHome(nombre){
+  goTo('home');
+  document.getElementById('home-nombre').textContent=(nombre||datosDemo.nombre)+'! 👋';
+  const ahora=new Date();
+  const opciones={weekday:'long',day:'numeric',month:'long'};
+  document.getElementById('home-fecha').textContent=ahora.toLocaleDateString('es-ES',opciones).replace(/^\w/,c=>c.toUpperCase());
+  document.getElementById('home-msg').textContent=datosDemo.mensaje;
+  document.getElementById('menu-desayuno').textContent=datosDemo.menu.desayuno;
+  document.getElementById('menu-comida').textContent=datosDemo.menu.comida;
+  document.getElementById('menu-snack').textContent=datosDemo.menu.snack;
+  document.getElementById('menu-cena').textContent=datosDemo.menu.cena;
+  document.getElementById('wt-titulo').textContent=datosDemo.entrenamiento.hoy.titulo;
+  document.getElementById('wt-tipo').textContent=datosDemo.entrenamiento.hoy.tipo;
+  cargarEjercicios();
+  cargarSemana();
+  cargarAgua();
+  cargarRetos();
+}
+
+function cargarEjercicios(){
+  const lista=document.getElementById('ejercicios-lista');
+  lista.innerHTML='';
+  ejerciciosState=datosDemo.entrenamiento.hoy.ejercicios.map(e=>({...e,done:false}));
+  ejerciciosState.forEach((ej,i)=>{
+    const div=document.createElement('div');
+    div.className='ejercicio-item';
+    div.id='ej-'+i;
+    div.innerHTML=`<div class="ei-check" id="ei-check-${i}"></div><div class="ei-info"><div class="ei-nombre">${ej.nombre}</div><div class="ei-detalle">${ej.detalle}</div></div><div class="ei-badge">${ej.badge}</div>`;
+    div.onclick=()=>toggleEjercicio(i);
+    lista.appendChild(div);
+  });
+  updateEjProgreso();
+}
+
+function toggleEjercicio(i){
+  ejerciciosState[i].done=!ejerciciosState[i].done;
+  const item=document.getElementById('ej-'+i);
+  const check=document.getElementById('ei-check-'+i);
+  item.classList.toggle('done',ejerciciosState[i].done);
+  check.textContent=ejerciciosState[i].done?'✓':'';
+  updateEjProgreso();
+}
+
+function updateEjProgreso(){
+  const hechos=ejerciciosState.filter(e=>e.done).length;
+  const total=ejerciciosState.length;
+  const pct=total?Math.round(hechos/total*100):0;
+  document.getElementById('wt-completados').textContent=hechos;
+  document.getElementById('wt-pct').textContent=pct+'%';
+  document.getElementById('wt-prog-fill').style.width=pct+'%';
+  document.getElementById('stat-ejercicios').textContent=hechos+'/'+total;
+}
+
+function cargarSemana(){
+  const cont=document.getElementById('semana-dias');
+  cont.innerHTML='';
+  const dias=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+  const hoyIdx=new Date().getDay();
+  const map={1:0,2:1,3:2,4:3,5:4,6:5,0:6};
+  datosDemo.entrenamiento.semana.forEach((d,i)=>{
+    const esHoy=map[hoyIdx]===i;
+    const div=document.createElement('div');
+    div.className='dia-row'+(esHoy?' hoy':'');
+    if(d.descanso){
+      div.innerHTML=`<div class="dr-dia"><div class="dr-dia-label">${d.dia}</div><div class="dr-dia-num">${i+1}</div></div><div class="dr-content"><div class="dr-tipo">DESCANSO</div><div class="dr-descanso">Recuperación activa o descanso total</div></div>`;
+    } else {
+      div.innerHTML=`<div class="dr-dia"><div class="dr-dia-label">${d.dia}</div><div class="dr-dia-num">${i+1}</div></div><div class="dr-content"><div class="dr-tipo">${d.tipo}</div><div class="dr-ejercicios">${d.ejercicios}</div></div>`;
+    }
+    cont.appendChild(div);
+  });
+}
+
+function toggleSemana(){
+  const dias=document.getElementById('semana-dias');
+  const tog=document.getElementById('sc-toggle');
+  dias.classList.toggle('open');
+  tog.classList.toggle('open');
+}
+
+// ====== AGUA ======
+function cargarAgua(){
+  const saved=localStorage.getItem('fitapp_agua_'+new Date().toDateString());
+  agua=saved?parseInt(saved):0;
+  renderAgua();
+}
+
+function renderAgua(){
+  const row=document.getElementById('vasos-row');
+  row.innerHTML='';
+  for(let i=0;i<metaAgua;i++){
+    const btn=document.createElement('button');
+    btn.className='vaso-btn'+(i<agua?' full':'');
+    btn.textContent=i<agua?'💧':'○';
+    btn.onclick=()=>tapVaso(i);
+    row.appendChild(btn);
+  }
+  const pct=Math.round(agua/metaAgua*100);
+  document.getElementById('agua-prog').style.width=pct+'%';
+  document.getElementById('agua-count').textContent=agua+' de '+metaAgua+' vasos';
+  document.getElementById('agua-meta-badge').textContent='Meta: '+metaAgua+' vasos';
+  document.getElementById('stat-agua').textContent=agua+'/'+metaAgua;
+  localStorage.setItem('fitapp_agua_'+new Date().toDateString(),agua);
+  if(agua===metaAgua) toast('🎉 ¡Meta de agua completada!');
+}
+
+function tapVaso(i){agua=i<agua?i:i+1;renderAgua();}
+function resetAgua(){agua=0;renderAgua();}
+
+// ====== RETOS ======
+function cargarRetos(){
+  retosState=datosDemo.retos.map(r=>({...r,done:false}));
+  renderRetos();
+}
+
+function renderRetos(){
+  const lista=document.getElementById('retos-lista');
+  lista.innerHTML='';
+  let total=0;
+  retosState.forEach((r,i)=>{
+    if(r.done) total+=r.pts;
+    const div=document.createElement('div');
+    div.className='reto-row'+(r.done?' done':'');
+    div.innerHTML=`<div class="rr-check">${r.done?'⭐':''}</div><div class="rr-nombre">${r.nombre}</div><div class="rr-pts">+${r.pts}</div>`;
+    div.onclick=()=>toggleReto(i);
+    lista.appendChild(div);
+  });
+  document.getElementById('rc-pts-badge').textContent=total+' pts';
+  document.getElementById('retos-total-pts').textContent=total+' ⭐';
+  document.getElementById('stat-pts').textContent=total;
+  const maxPts=retosState.reduce((s,r)=>s+r.pts,0);
+  if(total===maxPts&&total>0) toast('🏆 ¡Todos los retos completados!');
+}
+
+function toggleReto(i){retosState[i].done=!retosState[i].done;renderRetos();}
+
+// ====== MEDIDAS ======
+function guardarMedidas(){
+  const campos=['peso','pecho','cintura','cadera','brazo-i','brazo-d'];
+  const vals={};let ok=true;
+  campos.forEach(c=>{
+    const v=parseFloat(document.getElementById('med-'+c).value);
+    if(v) vals[c]=v;
+  });
+  if(!Object.keys(vals).length){toast('Introduce al menos una medida');return;}
+  const fecha=new Date().toLocaleDateString('es-ES',{day:'numeric',month:'short'});
+  vals.fecha=fecha;
+  const saved=JSON.parse(localStorage.getItem('fitapp_medidas')||'[]');
+  saved.unshift(vals);
+  localStorage.setItem('fitapp_medidas',JSON.stringify(saved));
+  campos.forEach(c=>document.getElementById('med-'+c).value='');
+  toast('✅ Medidas guardadas');
+  renderGrafica();
+  renderHistMedidas();
+}
+
+function getMedidas(){
+  const saved=JSON.parse(localStorage.getItem('fitapp_medidas')||'[]');
+  const base=datosDemo.medidas.map(m=>({peso:m.peso,cintura:m.cintura,pecho:m.pecho,cadera:m.cadera,fecha:m.fecha}));
+  return [...saved,...base];
+}
+
+function cambiarMetrica(el,metrica){
+  document.querySelectorAll('.gtab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  metricaActual=metrica;
+  document.getElementById('hist-metrica-label').textContent=el.textContent;
+  renderGrafica();
+  renderHistMedidas();
+}
+
+function renderGrafica(){
+  const datos=getMedidas().reverse();
+  const labels=datos.map(d=>d.fecha||'');
+  const vals=datos.map(d=>d[metricaActual]||null);
+  const ctx=document.getElementById('grafica');
+  if(!ctx) return;
+  if(graficaChart) graficaChart.destroy();
+  graficaChart=new Chart(ctx,{
+    type:'line',
+    data:{labels,datasets:[{data:vals,borderColor:'#7C3AED',backgroundColor:'rgba(124,58,237,0.08)',borderWidth:2.5,pointBackgroundColor:'#7C3AED',pointRadius:4,tension:.4,fill:true}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{font:{size:11},color:'#6B7280'}},y:{grid:{color:'#F3F4F6'},ticks:{font:{size:11},color:'#6B7280'}}}}
+  });
+}
+
+function renderHistMedidas(){
+  const datos=getMedidas();
+  const cont=document.getElementById('hist-registros');
+  if(!cont) return;
+  cont.innerHTML='';
+  datos.slice(0,5).forEach((d,i)=>{
+    const val=d[metricaActual];
+    if(!val) return;
+    const sigVal=datos[i+1]?.[metricaActual];
+    let diffHtml='';
+    if(sigVal){
+      const diff=(val-sigVal).toFixed(1);
+      const cls=metricaActual==='peso'?(diff<0?'baja':'sube'):(diff<0?'baja':'sube');
+      const signo=diff>0?'+':'';
+      diffHtml=`<span class="hist-diff ${cls}">${signo}${diff}</span>`;
+    }
+    const row=document.createElement('div');
+    row.className='hist-row';
+    row.innerHTML=`<span class="hist-fecha">${d.fecha||''}</span><span class="hist-val">${val} ${metricaActual==='peso'?'kg':'cm'}</span>${diffHtml}`;
+    cont.appendChild(row);
+  });
+  if(!cont.children.length) cont.innerHTML='<p style="color:var(--gris-medio);font-size:14px;padding:12px 0">Todavía no hay registros para esta medida.</p>';
+}
+
+// ====== HISTORIAL ======
+function renderHistorial(){
+  const cont=document.getElementById('historial-content');
+  cont.innerHTML='';
+  const semanas=[
+    {titulo:'Semana 3 — 9-15 Jun',badge:'parcial',pct:75,dias:[{nombre:'Lunes',prog:'6/6 ejercicios'},{nombre:'Martes',prog:'6/6 ejercicios'},{nombre:'Jueves',prog:'4/6 ejercicios'},{nombre:'Viernes',prog:'Pendiente'}]},
+    {titulo:'Semana 2 — 2-8 Jun',badge:'completa',pct:100,dias:[{nombre:'Lunes',prog:'6/6 ejercicios'},{nombre:'Martes',prog:'6/6 ejercicios'},{nombre:'Jueves',prog:'6/6 ejercicios'},{nombre:'Viernes',prog:'5/5 ejercicios'}]},
+    {titulo:'Semana 1 — 26 May-1 Jun',badge:'completa',pct:100,dias:[{nombre:'Lunes',prog:'5/5 ejercicios'},{nombre:'Martes',prog:'5/5 ejercicios'},{nombre:'Jueves',prog:'5/5 ejercicios'}]}
+  ];
+  semanas.forEach((s,si)=>{
+    const card=document.createElement('div');
+    card.className='semana-hist-card';
+    const dias=s.dias.map(d=>`<div class="shc-dia"><span class="shc-dia-name">${d.nombre}</span><span class="shc-dia-prog">${d.prog}</span></div>`).join('');
+    card.innerHTML=`<div class="shc-header" onclick="toggleHistCard(${si})"><h4>${s.titulo}</h4><span class="shc-badge ${s.badge}">${s.pct}% completado</span></div><div class="shc-body" id="shc-${si}">${dias}</div>`;
+    cont.appendChild(card);
+  });
+}
+
+function toggleHistCard(i){
+  const body=document.getElementById('shc-'+i);
+  body.classList.toggle('open');
+}
+
+// ====== ADMIN / PIN ======
+function mostrarPinAdmin(){pinActual='';updatePinDots();document.getElementById('pin-error').textContent='';document.getElementById('pin-overlay').style.display='flex';}
+function pinTecla(d){if(pinActual.length>=4)return;pinActual+=d;updatePinDots();if(pinActual.length===4)setTimeout(validarPin,200);}
+function pinBorrar(){pinActual=pinActual.slice(0,-1);updatePinDots();}
+function updatePinDots(){for(let i=0;i<4;i++)document.getElementById('pd'+i).classList.toggle('full',i<pinActual.length);}
+function validarPin(){
+  if(pinActual===PIN){document.getElementById('pin-overlay').style.display='none';goTo('admin-screen');}
+  else{document.getElementById('pin-error').textContent='PIN incorrecto';pinActual='';updatePinDots();}
+}
+document.getElementById('pin-overlay').addEventListener('click',function(e){if(e.target===this)this.style.display='none';});
+
+// Inicializar
+renderHistMedidas();
+</script>
+
+<!-- ====== FIREBASE FASE 2 ====== -->
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getFirestore, doc, getDoc, setDoc, collection, getDocs, onSnapshot, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCU8rR4hHSZ7JmXXHcYeyS3IpeT7LGB0Ik",
+  authDomain: "elan-c2967.firebaseapp.com",
+  projectId: "elan-c2967",
+  storageBucket: "elan-c2967.firebasestorage.app",
+  messagingSenderId: "445251680757",
+  appId: "1:445251680757:web:7aa4418b23ec8a0a1608bc",
+  measurementId: "G-C5X1WGS8G9"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// ============================================================
+// CLIENTES DE ÉLAN — nombres y códigos de acceso
+// ============================================================
+const CLIENTES = {
+  'maria':   { codigo: 'ELAN01', nombre: 'María García',    color: 'linear-gradient(135deg,#C084FC,#EC4899)', inicial: 'M' },
+  'carlos':  { codigo: 'ELAN02', nombre: 'Carlos Ruiz',     color: 'linear-gradient(135deg,#7C3AED,#3B82F6)', inicial: 'C' },
+  'laura':   { codigo: 'ELAN03', nombre: 'Laura Martín',    color: 'linear-gradient(135deg,#EC4899,#7C3AED)', inicial: 'L' },
+  'ana':     { codigo: 'ELAN04', nombre: 'Ana López',       color: 'linear-gradient(135deg,#10B981,#3B82F6)', inicial: 'A' }
+};
+
+let clienteActual = null;
+let planActual = null;
+let unsubscribePlan = null;
+
+// ============================================================
+// LOGIN — sobreescribe la función existente
+// ============================================================
+window.loginCliente = async function() {
+  const nombreRaw = document.getElementById('login-nombre').value.trim().toLowerCase();
+  const codigo = document.getElementById('login-codigo').value.trim().toUpperCase();
+
+  const cliente = CLIENTES[nombreRaw];
+  if (!cliente || cliente.codigo !== codigo) {
+    toast('❌ Nombre o código incorrecto');
+    return;
+  }
+
+  clienteActual = nombreRaw;
+  const fichaKey = 'fitapp_ficha_' + nombreRaw;
+  const ficha = localStorage.getItem(fichaKey);
+
+  // Escuchar plan en tiempo real desde Firebase
+  suscribirPlan(nombreRaw);
+
+  if (!ficha) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('onboarding').classList.add('active');
+  } else {
+    iniciarHome(cliente.nombre.split(' ')[0]);
+  }
+};
+
+// ============================================================
+// SUSCRIPCIÓN EN TIEMPO REAL AL PLAN DEL CLIENTE
+// ============================================================
+function suscribirPlan(clienteId) {
+  if (unsubscribePlan) unsubscribePlan();
+  const ref = doc(db, 'clientes', clienteId, 'plan', 'actual');
+  unsubscribePlan = onSnapshot(ref, (snap) => {
+    if (snap.exists()) {
+      planActual = snap.data();
+      if (document.getElementById('home').classList.contains('active')) {
+        aplicarPlan();
+      }
+    }
+  });
+}
+
+function aplicarPlan() {
+  if (!planActual) return;
+  if (planActual.mensaje) document.getElementById('home-msg').textContent = planActual.mensaje;
+  if (planActual.menuDesayuno) document.getElementById('menu-desayuno').textContent = planActual.menuDesayuno;
+  if (planActual.menuComida)   document.getElementById('menu-comida').textContent   = planActual.menuComida;
+  if (planActual.menuSnack)    document.getElementById('menu-snack').textContent    = planActual.menuSnack;
+  if (planActual.menuCena)     document.getElementById('menu-cena').textContent     = planActual.menuCena;
+  if (planActual.metaAgua)     { metaAgua = planActual.metaAgua; renderAgua(); }
+  if (planActual.ejerciciosHoy) cargarEjerciciosFirebase(planActual.ejerciciosHoy, planActual.tituloHoy, planActual.tipoHoy);
+  if (planActual.semana)       cargarSemanaFirebase(planActual.semana);
+  if (planActual.retos)        cargarRetosFirebase(planActual.retos);
+}
+
+function cargarEjerciciosFirebase(ejercicios, titulo, tipo) {
+  if (titulo) document.getElementById('wt-titulo').textContent = titulo;
+  if (tipo)   document.getElementById('wt-tipo').textContent = tipo;
+  const lista = document.getElementById('ejercicios-lista');
+  lista.innerHTML = '';
+  ejerciciosState = ejercicios.map(e => ({ ...e, done: false }));
+  ejerciciosState.forEach((ej, i) => {
+    const div = document.createElement('div');
+    div.className = 'ejercicio-item';
+    div.id = 'ej-' + i;
+    div.innerHTML = `<div class="ei-check" id="ei-check-${i}"></div><div class="ei-info"><div class="ei-nombre">${ej.nombre}</div><div class="ei-detalle">${ej.detalle}</div></div><div class="ei-badge">${ej.badge||''}</div>`;
+    div.onclick = () => toggleEjercicio(i);
+    lista.appendChild(div);
+  });
+  updateEjProgreso();
+}
+
+function cargarSemanaFirebase(semana) {
+  const cont = document.getElementById('semana-dias');
+  cont.innerHTML = '';
+  const hoyIdx = new Date().getDay();
+  const map = {1:0,2:1,3:2,4:3,5:4,6:5,0:6};
+  semana.forEach((d, i) => {
+    const esHoy = map[hoyIdx] === i;
+    const div = document.createElement('div');
+    div.className = 'dia-row' + (esHoy ? ' hoy' : '');
+    if (d.descanso) {
+      div.innerHTML = `<div class="dr-dia"><div class="dr-dia-label">${d.dia}</div><div class="dr-dia-num">${i+1}</div></div><div class="dr-content"><div class="dr-tipo">DESCANSO</div><div class="dr-descanso">Recuperación activa o descanso total</div></div>`;
+    } else {
+      div.innerHTML = `<div class="dr-dia"><div class="dr-dia-label">${d.dia}</div><div class="dr-dia-num">${i+1}</div></div><div class="dr-content"><div class="dr-tipo">${d.tipo}</div><div class="dr-ejercicios">${d.ejercicios}</div></div>`;
+    }
+    cont.appendChild(div);
+  });
+}
+
+function cargarRetosFirebase(retos) {
+  retosState = retos.map(r => ({ ...r, done: false }));
+  renderRetos();
+}
+
+// ============================================================
+// GUARDAR FICHA DEL CLIENTE EN FIREBASE TRAS ONBOARDING
+// ============================================================
+window.obSiguienteFirebase = window.obSiguiente;
+window.obSiguiente = async function() {
+  if (obPaso === obTotalPasos) {
+    const nombreRaw = document.getElementById('login-nombre').value.trim().toLowerCase();
+    const nombreDisplay = CLIENTES[nombreRaw]?.nombre.split(' ')[0] || 'Usuario';
+    localStorage.setItem('fitapp_ficha_' + nombreRaw, JSON.stringify(obDatos));
+    // Guardar ficha en Firebase
+    try {
+      await setDoc(doc(db, 'clientes', nombreRaw, 'ficha', 'datos'), {
+        ...obDatos,
+        nombre: CLIENTES[nombreRaw]?.nombre || nombreRaw,
+        fechaRegistro: serverTimestamp()
+      });
+    } catch(e) { console.log('Firebase ficha error:', e); }
+    iniciarHome(nombreDisplay);
+    return;
+  }
+  obPaso++; obActualizar();
+};
+
+// ============================================================
+// GUARDAR MEDIDAS EN FIREBASE
+// ============================================================
+window.guardarMedidasFirebase = window.guardarMedidas;
+window.guardarMedidas = async function() {
+  const campos = ['peso','pecho','cintura','cadera','brazo-i','brazo-d'];
+  const vals = {};
+  campos.forEach(c => {
+    const v = parseFloat(document.getElementById('med-' + c).value);
+    if (v) vals[c] = v;
+  });
+  if (!Object.keys(vals).length) { toast('Introduce al menos una medida'); return; }
+  const fecha = new Date().toLocaleDateString('es-ES', {day:'numeric',month:'short'});
+  vals.fecha = fecha;
+  vals.timestamp = Date.now();
+
+  // Guardar local
+  const saved = JSON.parse(localStorage.getItem('fitapp_medidas') || '[]');
+  saved.unshift(vals);
+  localStorage.setItem('fitapp_medidas', JSON.stringify(saved));
+
+  // Guardar en Firebase
+  if (clienteActual) {
+    try {
+      const ref = doc(db, 'clientes', clienteActual, 'medidas', String(vals.timestamp));
+      await setDoc(ref, vals);
+    } catch(e) { console.log('Firebase medidas error:', e); }
+  }
+
+  campos.forEach(c => document.getElementById('med-' + c).value = '');
+  toast('✅ Medidas guardadas');
+  renderGrafica();
+  renderHistMedidas();
+};
+
+// ============================================================
+// PANEL ADMIN — VER CLIENTE
+// ============================================================
+window.verCliente = async function(clienteId) {
+  clienteActual = clienteId.toLowerCase();
+  await cargarPanelCliente(clienteId.toLowerCase());
+  mostrarPantallaAdmin('admin-cliente');
+};
+
+async function cargarPanelCliente(clienteId) {
+  // Cargar ficha
+  try {
+    const fichaSnap = await getDoc(doc(db, 'clientes', clienteId, 'ficha', 'datos'));
+    if (fichaSnap.exists()) mostrarFichaAdmin(fichaSnap.data());
+  } catch(e) {}
+
+  // Cargar plan actual
+  try {
+    const planSnap = await getDoc(doc(db, 'clientes', clienteId, 'plan', 'actual'));
+    if (planSnap.exists()) rellenarFormularioAdmin(planSnap.data());
+  } catch(e) {}
+
+  // Cargar medidas
+  try {
+    const medSnap = await getDocs(collection(db, 'clientes', clienteId, 'medidas'));
+    const meds = [];
+    medSnap.forEach(d => meds.push(d.data()));
+    meds.sort((a,b) => b.timestamp - a.timestamp);
+    mostrarMedidasAdmin(meds);
+  } catch(e) {}
+}
+
+function mostrarFichaAdmin(ficha) {
+  const el = document.getElementById('admin-ficha-resumen');
+  if (!el) return;
+  const objetivoMap = { perder_peso:'Perder peso', ganar_musculo:'Ganar músculo', tonificar:'Tonificar', resistencia:'Resistencia', salud:'Salud general' };
+  const nivelMap = { principiante:'Principiante', intermedio:'Intermedio', avanzado:'Avanzado' };
+  el.innerHTML = `
+    <div class="ficha-pill">🎯 ${objetivoMap[ficha.objetivo]||ficha.objetivo||'—'}</div>
+    <div class="ficha-pill">⚡ ${nivelMap[ficha.nivel]||ficha.nivel||'—'}</div>
+    <div class="ficha-pill">📅 ${(ficha.dias||[]).join(', ')||'—'}</div>
+    <div class="ficha-pill">🏋️ ${ficha.lugar||'—'}</div>
+    ${ficha.lesiones&&ficha.lesiones!=='ninguna'?`<div class="ficha-pill">⚠️ ${ficha.lesiones}</div>`:''}
+    ${ficha.dieta&&ficha.dieta!=='ninguna'?`<div class="ficha-pill">🥗 ${ficha.dieta}</div>`:''}
+  `;
+}
+
+function rellenarFormularioAdmin(plan) {
+  const campos = ['admin-mensaje','admin-desayuno','admin-comida','admin-snack','admin-cena','admin-titulo-hoy','admin-tipo-hoy','admin-meta-agua'];
+  const keys   = ['mensaje','menuDesayuno','menuComida','menuSnack','menuCena','tituloHoy','tipoHoy','metaAgua'];
+  campos.forEach((id,i) => {
+    const el = document.getElementById(id);
+    if (el && plan[keys[i]]) el.value = plan[keys[i]];
+  });
+  // Ejercicios
+  if (plan.ejerciciosHoy) {
+    plan.ejerciciosHoy.forEach((ej, i) => {
+      const n = document.getElementById('admin-ej-nombre-' + i);
+      const d = document.getElementById('admin-ej-detalle-' + i);
+      const b = document.getElementById('admin-ej-badge-' + i);
+      if (n) n.value = ej.nombre || '';
+      if (d) d.value = ej.detalle || '';
+      if (b) b.value = ej.badge || '';
+    });
+  }
+  // Retos
+  if (plan.retos) {
+    plan.retos.forEach((r, i) => {
+      const rn = document.getElementById('admin-reto-nombre-' + i);
+      const rp = document.getElementById('admin-reto-pts-' + i);
+      if (rn) rn.value = r.nombre || '';
+      if (rp) rp.value = r.pts || '';
+    });
+  }
+}
+
+function mostrarMedidasAdmin(meds) {
+  const el = document.getElementById('admin-medidas-lista');
+  if (!el || !meds.length) return;
+  el.innerHTML = meds.slice(0,3).map(m =>
+    `<div class="admin-med-row"><span>${m.fecha}</span><span>⚖️ ${m.peso||'—'}kg</span><span>📏 ${m.cintura||'—'}cm</span></div>`
+  ).join('');
+}
+
+// ============================================================
+// GUARDAR PLAN DESDE ADMIN
+// ============================================================
+window.guardarPlanAdmin = async function() {
+  if (!clienteActual) return;
+
+  const ejercicios = [];
+  for (let i = 0; i < 6; i++) {
+    const n = document.getElementById('admin-ej-nombre-' + i)?.value?.trim();
+    const d = document.getElementById('admin-ej-detalle-' + i)?.value?.trim();
+    const b = document.getElementById('admin-ej-badge-' + i)?.value?.trim();
+    if (n) ejercicios.push({ nombre: n, detalle: d||'', badge: b||'' });
+  }
+
+  const retos = [];
+  for (let i = 0; i < 4; i++) {
+    const rn = document.getElementById('admin-reto-nombre-' + i)?.value?.trim();
+    const rp = parseInt(document.getElementById('admin-reto-pts-' + i)?.value) || 10;
+    if (rn) retos.push({ nombre: rn, pts: rp });
+  }
+
+  const semana = [];
+  const diasSem = ['L','M','X','J','V','S','D'];
+  diasSem.forEach((dia, i) => {
+    const tipo = document.getElementById('admin-sem-tipo-' + i)?.value?.trim();
+    const desc = document.getElementById('admin-sem-desc-' + i)?.value?.trim();
+    const desc2 = desc || '';
+    semana.push({
+      dia,
+      tipo: tipo || 'Descanso',
+      ejercicios: desc2,
+      descanso: !tipo || tipo.toLowerCase().includes('descanso')
+    });
+  });
+
+  const plan = {
+    mensaje:       document.getElementById('admin-mensaje')?.value?.trim() || '',
+    menuDesayuno:  document.getElementById('admin-desayuno')?.value?.trim() || '',
+    menuComida:    document.getElementById('admin-comida')?.value?.trim() || '',
+    menuSnack:     document.getElementById('admin-snack')?.value?.trim() || '',
+    menuCena:      document.getElementById('admin-cena')?.value?.trim() || '',
+    tituloHoy:     document.getElementById('admin-titulo-hoy')?.value?.trim() || '',
+    tipoHoy:       document.getElementById('admin-tipo-hoy')?.value?.trim() || '',
+    metaAgua:      parseInt(document.getElementById('admin-meta-agua')?.value) || 8,
+    ejerciciosHoy: ejercicios,
+    semana,
+    retos,
+    actualizado:   serverTimestamp()
+  };
+
+  try {
+    await setDoc(doc(db, 'clientes', clienteActual, 'plan', 'actual'), plan);
+    // Guardar copia en historial
+    const semanaKey = 'sem_' + new Date().toISOString().slice(0,10);
+    await setDoc(doc(db, 'clientes', clienteActual, 'historial', semanaKey), { ...plan, fecha: new Date().toISOString().slice(0,10) });
+    toast('✅ Plan guardado y enviado a ' + (CLIENTES[clienteActual]?.nombre.split(' ')[0] || clienteActual));
+  } catch(e) {
+    toast('❌ Error al guardar: ' + e.message);
+  }
+};
+
+// ============================================================
+// NAVEGACIÓN ADMIN
+// ============================================================
+window.mostrarPantallaAdmin = function(id) {
+  document.querySelectorAll('.admin-subscreen').forEach(s => s.style.display = 'none');
+  const el = document.getElementById(id);
+  if (el) el.style.display = 'flex';
+};
+
+window.volverAdmin = function() {
+  mostrarPantallaAdmin('admin-lista');
+  clienteActual = null;
+};
+
+// Init admin
+mostrarPantallaAdmin('admin-lista');
+</script>
+
+<!-- ====== PANEL ADMIN CLIENTE (FASE 2) ====== -->
+<style>
+.admin-subscreen{display:none;flex-direction:column;min-height:100vh}
+#admin-screen .scroll-content{padding-bottom:40px}
+.admin-cliente-header{background:var(--negro);padding:50px 24px 20px}
+.admin-cliente-header h3{color:white;font-size:20px;font-weight:900;margin-bottom:4px}
+.admin-cliente-header p{color:rgba(255,255,255,.4);font-size:13px}
+.admin-seccion{background:white;border-radius:var(--radio-lg);padding:20px;box-shadow:var(--sombra);margin:0 16px 14px}
+.admin-seccion h4{font-size:14px;font-weight:800;color:var(--negro);text-transform:uppercase;letter-spacing:.8px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.admin-input{width:100%;padding:11px 14px;border:1.5px solid var(--borde);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;outline:none;background:var(--gris-claro);color:var(--negro);margin-bottom:8px;transition:border-color .2s}
+.admin-input:focus{border-color:var(--acento-deep);background:white}
+.admin-input-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.admin-ej-row{display:grid;grid-template-columns:1fr 1fr 80px;gap:8px;margin-bottom:8px;align-items:center}
+.admin-reto-row{display:grid;grid-template-columns:1fr 60px;gap:8px;margin-bottom:8px;align-items:center}
+.admin-sem-row{display:grid;grid-template-columns:28px 1fr 1fr;gap:8px;margin-bottom:8px;align-items:center}
+.admin-sem-dia{font-size:13px;font-weight:800;color:var(--acento-deep);text-align:center}
+.ficha-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.ficha-pill{font-size:12px;font-weight:600;background:var(--acento-soft);color:var(--acento-deep);padding:4px 12px;border-radius:20px}
+.admin-med-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--borde);font-size:13px;font-weight:600;color:var(--gris-medio)}
+.admin-med-row:last-child{border-bottom:none}
+.btn-guardar-plan{width:calc(100% - 32px);margin:0 16px 30px;padding:16px;border:none;border-radius:14px;background:var(--acento-deep);color:white;font-family:'DM Sans',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:transform .15s}
+.btn-guardar-plan:active{transform:scale(.97)}
+.btn-volver-admin{background:none;border:none;color:rgba(255,255,255,.6);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+</style>
+
+<script>
+// Inyectar pantallas admin en el DOM
+document.getElementById('admin-screen').innerHTML += `
+<div class="admin-subscreen" id="admin-lista" style="display:flex;flex-direction:column">
+  <div class="admin-header">
+    <button class="btn-ghost" onclick="goTo('login')" style="color:rgba(255,255,255,.6);margin-bottom:12px;display:flex;align-items:center;gap:6px">← Salir</button>
+    <h2 style="color:white;font-size:24px;font-weight:900;margin-bottom:4px">Panel ÉLAN 🏋️</h2>
+    <p style="color:rgba(255,255,255,.5);font-size:14px">Selecciona un cliente</p>
+  </div>
+  <div class="scroll-content">
+    <div class="admin-content">
+      <div class="cliente-card" onclick="verCliente('maria')">
+        <div class="cc-avatar" style="background:linear-gradient(135deg,#C084FC,#EC4899)">M</div>
+        <div class="cc-info"><div class="cc-nombre">María García</div><div class="cc-sub">ELAN01</div></div>
+        <div class="cc-arrow">›</div>
+      </div>
+      <div class="cliente-card" onclick="verCliente('carlos')">
+        <div class="cc-avatar" style="background:linear-gradient(135deg,#7C3AED,#3B82F6)">C</div>
+        <div class="cc-info"><div class="cc-nombre">Carlos Ruiz</div><div class="cc-sub">ELAN02</div></div>
+        <div class="cc-arrow">›</div>
+      </div>
+      <div class="cliente-card" onclick="verCliente('laura')">
+        <div class="cc-avatar" style="background:linear-gradient(135deg,#EC4899,#7C3AED)">L</div>
+        <div class="cc-info"><div class="cc-nombre">Laura Martín</div><div class="cc-sub">ELAN03</div></div>
+        <div class="cc-arrow">›</div>
+      </div>
+      <div class="cliente-card" onclick="verCliente('ana')">
+        <div class="cc-avatar" style="background:linear-gradient(135deg,#10B981,#3B82F6)">A</div>
+        <div class="cc-info"><div class="cc-nombre">Ana López</div><div class="cc-sub">ELAN04</div></div>
+        <div class="cc-arrow">›</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="admin-subscreen" id="admin-cliente">
+  <div class="admin-cliente-header">
+    <button class="btn-volver-admin" onclick="volverAdmin()">← Todos los clientes</button>
+    <h3 id="admin-cliente-titulo">Cliente</h3>
+    <p>Edita el plan y pulsa Guardar</p>
+  </div>
+  <div class="scroll-content">
+
+    <!-- Ficha del cliente -->
+    <div class="admin-seccion">
+      <h4>📋 Ficha del cliente</h4>
+      <div class="ficha-pills" id="admin-ficha-resumen">
+        <div class="ficha-pill">Sin datos aún</div>
+      </div>
+    </div>
+
+    <!-- Mensaje -->
+    <div class="admin-seccion">
+      <h4>💬 Mensaje del día</h4>
+      <textarea class="admin-input" id="admin-mensaje" rows="3" placeholder="Escribe un mensaje motivador personalizado..."></textarea>
+    </div>
+
+    <!-- Entrenamiento hoy -->
+    <div class="admin-seccion">
+      <h4>🏋️ Entrenamiento de hoy</h4>
+      <div class="admin-input-row" style="margin-bottom:10px">
+        <input class="admin-input" id="admin-titulo-hoy" placeholder="Ej: Tren superior" style="margin:0">
+        <input class="admin-input" id="admin-tipo-hoy" placeholder="Ej: Fuerza · 45 min" style="margin:0">
+      </div>
+      <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--gris-medio);margin-bottom:8px">Ejercicios (nombre · detalle · tipo)</p>
+      ${[0,1,2,3,4,5].map(i=>`
+      <div class="admin-ej-row">
+        <input class="admin-input" id="admin-ej-nombre-${i}" placeholder="Ejercicio ${i+1}" style="margin:0">
+        <input class="admin-input" id="admin-ej-detalle-${i}" placeholder="3×12 reps / 30 seg" style="margin:0">
+        <input class="admin-input" id="admin-ej-badge-${i}" placeholder="Tipo" style="margin:0">
+      </div>`).join('')}
+    </div>
+
+    <!-- Plan semanal -->
+    <div class="admin-seccion">
+      <h4>📅 Plan semanal</h4>
+      <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--gris-medio);margin-bottom:10px">Tipo · Descripción (deja vacío = descanso)</p>
+      ${['L','M','X','J','V','S','D'].map((dia,i)=>`
+      <div class="admin-sem-row">
+        <span class="admin-sem-dia">${dia}</span>
+        <input class="admin-input" id="admin-sem-tipo-${i}" placeholder="Tipo sesión" style="margin:0">
+        <input class="admin-input" id="admin-sem-desc-${i}" placeholder="Ejercicios..." style="margin:0">
+      </div>`).join('')}
+    </div>
+
+    <!-- Menú -->
+    <div class="admin-seccion">
+      <h4>🥗 Menú recomendado</h4>
+      <input class="admin-input" id="admin-desayuno" placeholder="Desayuno...">
+      <input class="admin-input" id="admin-comida"   placeholder="Comida...">
+      <input class="admin-input" id="admin-snack"    placeholder="Snack...">
+      <input class="admin-input" id="admin-cena"     placeholder="Cena...">
+    </div>
+
+    <!-- Agua y retos -->
+    <div class="admin-seccion">
+      <h4>💧 Meta de agua</h4>
+      <input class="admin-input" id="admin-meta-agua" type="number" min="4" max="12" placeholder="8" style="width:80px;text-align:center">
+    </div>
+
+    <div class="admin-seccion">
+      <h4>🏆 Retos del día</h4>
+      ${[0,1,2,3].map(i=>`
+      <div class="admin-reto-row">
+        <input class="admin-input" id="admin-reto-nombre-${i}" placeholder="Reto ${i+1}..." style="margin:0">
+        <input class="admin-input" id="admin-reto-pts-${i}" type="number" placeholder="pts" style="margin:0;text-align:center">
+      </div>`).join('')}
+    </div>
+
+    <!-- Medidas recientes -->
+    <div class="admin-seccion">
+      <h4>📊 Últimas medidas</h4>
+      <div id="admin-medidas-lista"><p style="font-size:13px;color:var(--gris-medio)">Sin registros aún</p></div>
+    </div>
+
+    <button class="btn-guardar-plan" onclick="guardarPlanAdmin()">💾 Guardar y publicar plan</button>
+  </div>
+</div>
+`;
+
+// Actualizar verCliente para poner el nombre en el header
+const _verCliente = window.verCliente;
+window.verCliente = async function(id) {
+  const c = {maria:'María García',carlos:'Carlos Ruiz',laura:'Laura Martín',ana:'Ana López'};
+  const titulo = document.getElementById('admin-cliente-titulo');
+  if (titulo) titulo.textContent = c[id.toLowerCase()] || id;
+  await _verCliente(id);
+};
+</script>
+</body>
+</html>
